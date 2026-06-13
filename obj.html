@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Form</title>
+    <link rel="stylesheet" href="obj.css" />
+  </head>
+
+  <body>
+    <form novalidate id="myForm" class="myForm">
+      <div class="field">
+        <label for="email">Please enter an email address *:</label>
+        <input type="email" id="email" name="email" required minlength="8" />
+        <span class="error" id="emailError" aria-live="polite"></span>
+      </div>
+
+      <div class="field">
+        <label for="country">Country:</label>
+        <select
+          id="country"
+          required
+          placeholder="--Select your country--"
+        ></select>
+        <span class="error" id="countryError" aria-live="polite"></span>
+      </div>
+      <br />
+
+      <div class="field">
+        <label for="postal">Postal Code:</label>
+        <input type="text" id="postal" name="postal" required />
+        <span class="error" id="postalError" aria-live="polite"></span>
+      </div>
+      <br />
+
+      <div class="field">
+        <label for="password">Password:</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          required
+          minlength="8"
+        />
+        <span class="error" id="passwordError" aria-live="polite"></span>
+      </div>
+      <br />
+
+      <div class="field">
+        <label for="confirmPassword">Confirm Password:</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          name="confirmPassword"
+          required
+          minlength="8"
+        />
+        <span class="error" id="confirmPasswordError" aria-live="polite"></span>
+      </div>
+      <br />
+      <button type="submit">Submit</button>
+    </form>
+    <script src="obj.js"></script>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <img src="#" alt="a gif" />
+    <input type="text" id="searchBar" placeholder="search a gif..." />
+    <button id="searchBtn">Search</button>
+    <button id="btn">Refresh Page</button>
+    <script>
+      const image = document.querySelector("img");
+      const searchBox = document.getElementById("searchBar");
+      const searchBtn = document.getElementById("searchBtn");
+      let lastSearchTerm = "";
+
+      function refreshPage() {
+        if (!lastSearchTerm) {
+          alert("Please search for something first!");
+          return;
+        }
+        fetch(
+          `https://api.giphy.com/v1/gifs/translate?api_key=Zbmuq1oSSmOovkPo2DsJjdNkfWI7uxJQ&s=${lastSearchTerm}`,
+        )
+          .then(function (response) {
+            return response.json();
+          })
+          .then(function (response) {
+            image.src = response.data.images.original.url;
+          });
+      }
+      document.getElementById("btn").addEventListener("click", refreshPage);
+
+      function searchGif() {
+        const searchTerm = searchBox.value.trim();
+        if (!searchTerm) {
+          alert("Please enter a search term.");
+          return;
+        }
+        lastSearchTerm = searchTerm;
+        fetch(
+          `https://api.giphy.com/v1/gifs/translate?api_key=Zbmuq1oSSmOovkPo2DsJjdNkfWI7uxJQ&s=${searchTerm}&limit=25`,
+        )
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error(`Something went wrong: ${response.status}`);
+            }
+            return response.json();
+          })
+
+          .then((giphyResponse) => {
+            const giphyUrl = giphyResponse.data.images.original.url;
+
+            if (!giphyUrl) {
+              throw new Error("No gifs found for the search term.");
+            }
+            image.src = giphyUrl;
+          })
+          .catch((error) => {
+            console.error("Error:", error);
+            alert(`Oh! ${error.message}`);
+          });
+      }
+      searchBtn.addEventListener("click", searchGif);
+      searchBox.addEventListener("keydown", function (event) {
+        console.log("key pressed:", event.key);
+        if (event.key === "Enter") {
+          searchGif();
+        }
+      });
+    </script>
+  </body>
+</html>
